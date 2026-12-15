@@ -6,7 +6,8 @@ export const MAX_PRODUCT_IMAGES = 15
 export const ACCEPTED_MIME = ['image/jpeg', 'image/png', 'image/webp'] as const
 export const HEIC_MIME = ['image/heic', 'image/heif'] as const
 
-export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024 // 10 MB antes de comprimir
+export const MAX_FILE_SIZE_MB = 15
+export const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
 
 /**
  * Valida un archivo de imagen.
@@ -24,7 +25,7 @@ export function validateImageFile(file: File): string | null {
   }
   if (file.size > MAX_FILE_SIZE_BYTES) {
     const mb = (file.size / 1024 / 1024).toFixed(1)
-    return `El archivo pesa ${mb} MB. El máximo es 10 MB (se va a comprimir automáticamente).`
+    return `El archivo pesa ${mb} MB. El máximo es ${MAX_FILE_SIZE_MB} MB (se va a comprimir automáticamente).`
   }
   return null
 }
